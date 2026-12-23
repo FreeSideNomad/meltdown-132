@@ -1,0 +1,63 @@
+{
+  "name": "meltdown-132",
+  "version": "0.1.0",
+  "description": "A 3D falling-block game as a web component",
+  "type": "module",
+  "private": true,
+  "files": [
+    "dist",
+    "README.md",
+    "THIRD-PARTY.md"
+  ],
+  "main": "./dist/meltdown.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/element.d.ts",
+      "default": "./dist/meltdown.js"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "default": "./dist/react.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/meltdown.js",
+    "./src/element.ts"
+  ],
+  "scripts": {
+    "dev": "bun run scripts/dev.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test test",
+    "test:browser": "bun run build && playwright test embed site --workers=4 --fully-parallel && playwright test melt",
+    "site": "bun run build && bun run --cwd music build && bun run scripts/site.ts",
+    "shots": "bun run e2e/promo-shots.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@fontsource-variable/oxanium": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,56 @@
+:root{--petrol:#0d3236;--hot:#ff5a1f;--saffron:#f4b41a;--celadon:#8fdcc8;--plum:#7a1f5f;--paper:#f3f6f1;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 18px/1.55 Oxanium,system-ui,sans-serif;background:var(--petrol);color:var(--petrol);overflow-x:clip}
+h1,h2{font-family:'Climate Crisis',Oxanium,sans-serif;font-weight:400;margin:0;line-height:1}
+h2{font-size:clamp(30px,4.4vw,56px);line-height:1.08;font-variation-settings:'YEAR' 1979;text-wrap:balance;margin-bottom:18px}
+p{margin:0;max-width:56ch}
+section{padding:clamp(56px,8vw,110px) clamp(16px,5vw,72px)}
+button{font:600 18px/1 Oxanium,system-ui,sans-serif;min-height:48px;padding:0 24px;border-radius:6px;border:2px solid var(--petrol);background:none;color:inherit;cursor:pointer}
+button.solid{background:var(--petrol);color:#fff}
+:is(button,input,a):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.hero{position:relative;z-index:2;background:var(--hot);padding:clamp(14px,2.4vw,34px) clamp(16px,5vw,72px) 8px}
+.hero h1{font-size:9.2vw;letter-spacing:-.02em;line-height:.95;margin-left:-.04em;white-space:nowrap;font-variation-settings:'YEAR' var(--year,1990);transition:font-variation-settings 1.6s cubic-bezier(.3,.1,.2,1)}
+.pitch{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:10px;font-size:clamp(21px,2.2vw,30px);font-weight:600;line-height:1.4}
+#drip{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:190px;pointer-events:none;overflow:visible}
+#drip path{fill:var(--hot)}
+
+.arena{padding:46px 0 0}
+#game{height:min(88vh,900px)}
+
+.looks{background:var(--celadon);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(24px,5vw,80px);align-items:center}
+.compare{--x:50%;position:relative;aspect-ratio:5/4;overflow:hidden;background:#000}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.compare .top{clip-path:inset(0 0 0 var(--x))}
+.compare::after{content:'';position:absolute;inset:0 auto 0 var(--x);width:4px;margin-left:-2px;background:var(--hot);pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.compare:has(input:focus-visible){outline:3px solid var(--petrol);outline-offset:4px}
+
+.sound{background:var(--plum);color:#fff}
+.sound h2{font-size:clamp(44px,9.2vw,150px);line-height:1;max-width:9em}
+.sound p{font-size:clamp(20px,2vw,28px)}
+
+.sound .seed{margin-top:22px;max-width:none}
+.sound button{border-color:#fff;margin-left:10px}.sound button[aria-pressed=true]{background:#fff;color:var(--plum)}
+footer a{color:inherit}
+.touch{display:none}@media(pointer:coarse){.keys{display:none}.touch{display:inline}}
+.embed{background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px clamp(24px,5vw,72px);align-items:start}
+form{display:grid;gap:12px;margin:24px 0;max-width:460px}
+fieldset{border:0;padding:0;margin:0;display:flex;gap:18px;align-items:center}legend{float:left;font-weight:700}
+form>label{display:grid;grid-template-columns:7em 5em 1fr;align-items:center;font-weight:700;min-height:36px}
+fieldset label{min-height:44px;display:flex;align-items:center;gap:7px}output{font-weight:400}
+input{accent-color:var(--hot)}
+pre{margin:0 0 14px;background:var(--petrol);color:#fff;padding:18px 20px;border-radius:6px;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,monospace}
+.said{margin-top:18px}.said code{overflow-wrap:anywhere;font:600 15px/1.5 ui-monospace,Menlo,monospace}
+.bench{min-height:680px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#d5ddd4;padding:20px;border-radius:6px}
+#demo{max-width:100%}
+
+.scores{background:var(--saffron);display:grid;gap:36px}
+.scores ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.scores li{display:grid;grid-template-columns:9.5em 1fr;align-items:center;font-weight:600}
+.scores i{display:block;height:34px;background:var(--petrol);color:#fff;font-style:normal;padding:0 10px;line-height:34px;text-align:right;border-radius:0 6px 6px 0;font-variant-numeric:tabular-nums}
+.scores .hot i{background:#c93308}
+footer{color:#dcebe5;padding:34px clamp(16px,5vw,72px);font-size:16px}
+
+@media(max-width:860px){.looks,.embed{grid-template-columns:minmax(0,1fr)}.bench{min-height:0;padding:12px}#game{height:86vh}.hero h1{font-size:13vw;white-space:normal;max-width:6em}}
+@media(prefers-reduced-motion:reduce){.hero h1{transition:none}}

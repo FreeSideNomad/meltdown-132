@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Meltdown 132 demo</title>
+<style>
+body{margin:0;font:17px/1.6 Georgia,serif;color:#1d2422;background:#eef0ea}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 4px}
+meltdown-game.big{height:min(82vh,820px);margin-block:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+nav a{margin-right:14px;color:#8a2c0d}
+</style>
+<script type="module" src="/dist/meltdown.js"></script>
+<script type="module" src="/music/dist/meltdown-music.js"></script>
+</head><body><main>
+<h1>Meltdown 132</h1>
+<nav><a href="/">Plain HTML</a><a href="/react.html">React</a><a href="/vue.html">Vue</a></nav>
+<meltdown-game class="big" id="main"></meltdown-game>
+<div class="cols">
+<div><p>The same element works at any size. The one beside this text is in a narrow column and uses the wireframe look. Each game keeps its own score, and keys go only to the game you clicked.</p><p>Last event: <code id="log">none yet</code></p></div>
+<meltdown-game skin="wire" id="side"></meltdown-game>
+</div>
+</main>
+<script>
+for (const n of ['start','clear','level','gameover','pause','resume','music'])
+  document.addEventListener('meltdown-' + n, e => { document.getElementById('log').textContent = `${e.type} ${JSON.stringify(e.detail)} from #${e.target.id}`; });
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Meltdown 132 in React</title>
+<script type="importmap">{"imports":{"react":"https://esm.sh/react@19.3.1","react/jsx-runtime":"https://esm.sh/react@19.3.1/jsx-runtime","react-dom":"https://esm.sh/react-dom@19.3.1","react-dom/client":"https://esm.sh/react-dom@19.3.1/client","zustand":"https://esm.sh/zustand@5.1.1?external=react","zustand/vanilla":"https://esm.sh/zustand@5.1.1/vanilla","three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0;font:17px system-ui"><div id="app"></div>
+<script type="module">
+import { createElement as h, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Meltdown } from '/dist/react.js';
+function App() {
+  const [skin, setSkin] = useState('wire'), [score, setScore] = useState(0);
+  return h('div', { style: { padding: 16 } }, h('p', null, 'Score seen by React: ', h('b', { id: 'seen' }, score)),
+    h('button', { onClick: () => setSkin(s => s === 'wire' ? 'glaze' : 'wire') }, 'Change look from React'),
+    h(Meltdown, { skin, onScore: e => setScore(e.score), style: { height: '75vh', aspectRatio: 'auto' } }));
+}
+createRoot(document.getElementById('app')).render(h(App));
+</script></body></html>

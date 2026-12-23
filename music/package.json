@@ -1,0 +1,21 @@
+{
+  "name": "meltdown-music",
+  "version": "0.1.0",
+  "description": "Adaptive progressive-trance soundtrack for Meltdown 132, made with Tone.js",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "./dist/meltdown-music.js",
+  "scripts": {
+    "build": "bun run build.ts",
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "tone": "15.1.22"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meltdown 132</title>
+<meta name="description" content="Four lines to the drop. A 3D block game at 132 BPM.">
+<meta property="og:title" content="Meltdown 132"><meta property="og:description" content="Four lines to the drop."><meta property="og:image" content="img/glaze.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Oxanium:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ff5a1f' d='M2 4h28v13q-2 0-2 5t-3 5-3-6-3-3-3 8-3 5-3-9-3-3-3 3-2-3V4z'/></svg>">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="meltdown.js"></script>
+<script type="module" src="meltdown-music.js"></script>
+</head>
+<body>
+<header class="hero">
+  <h1 id="title">Meltdown 132</h1>
+  <div class="pitch"><p>Four lines to the drop.</p><button id="play" class="solid">Play</button></div>
+  <svg id="drip" aria-hidden="true" preserveAspectRatio="none"><path></path></svg>
+</header>
+
+<main>
+<section class="arena" aria-label="Play Meltdown 132">
+  <meltdown-game id="game"></meltdown-game>
+</section>
+
+<section class="sound">
+  <h2>Silence, then bass</h2>
+  <p>132 BPM at level one, faster from there. <span class="keys">Press M.</span><span class="touch">Tap the music button in the game.</span></p>
+  <p class="seed">Every game rolls its own track. <span id="seedline" hidden>This one is <b id="seed"></b>. <button id="lock" aria-pressed="false">Keep it</button></span></p>
+</section>
+
+<section class="looks">
+  <div class="text"><h2>Day shift, night shift</h2><p><span class="keys">Press V.</span><span class="touch">Tap the look button in the game.</span></p></div>
+  <div class="compare" id="compare">
+    <img src="img/glaze.jpg" alt="Coloured cubes, four rows melting" width="1000" height="800">
+    <img src="img/wire.jpg" alt="The same moment in green wireframe on black" width="1000" height="800" class="top">
+    <input type="range" id="wipe" min="0" max="100" value="50" aria-label="Compare the two looks">
+  </div>
+</section>
+
+<section class="embed">
+  <div class="text"><h2>Put it on your site</h2><p>One script, one tag.</p>
+  <form id="opts">
+    <fieldset><legend>Look</legend><label><input type="radio" name="skin" value="glaze"> Glazed</label><label><input type="radio" name="skin" value="wire" checked> Wireframe</label></fieldset>
+    <label>Width <output id="wo">420 px</output><input type="range" id="w" min="150" max="760" value="420"></label>
+    <label>Height <output id="ho">520 px</output><input type="range" id="h" min="260" max="640" value="520"></label>
+    <label>Start level <output id="lo">1</output><input type="range" id="l" min="1" max="20" value="1"></label>
+  </form>
+  <pre><code id="code"></code></pre><button id="copy" class="line">Copy code</button>
+  <p class="said">The page last heard: <code id="heard">nothing yet</code></p></div>
+  <div class="bench"><meltdown-game id="demo" skin="wire" storage-key="meltdown-demo"></meltdown-game></div>
+</section>
+
+<section class="scores">
+  <div class="text"><h2>What it pays</h2><p>Times your level. Back-to-back fours and T-spins, times 1.5.</p></div>
+  <ol id="bars"></ol>
+</section>
+</main>
+
+<footer><p>Meltdown 132 is an independent project. It is not connected with, or endorsed by, The Tetris Company. <a href="THIRD-PARTY.md">Licences</a></p></footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Meltdown 132 in Vue</title>
+<script type="module" src="/dist/meltdown.js"></script></head><body style="margin:0;font:17px system-ui"><div id="app" style="padding:16px"></div>
+<script type="module">
+import { createApp, ref } from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.prod.js';
+const app = createApp({
+  setup: () => ({ score: ref(0) }),
+  template: `<p>Score seen by Vue: <b id="seen">{{ score }}</b></p><meltdown-game style="height:75vh" @meltdown-score="e => score = e.detail.score"></meltdown-game>`,
+});
+app.config.compilerOptions.isCustomElement = t => t === 'meltdown-game';
+app.mount('#app');
+</script></body></html>
