@@ -4,7 +4,7 @@
   "description": "Adaptive progressive-trance soundtrack for Meltdown 132, made with Tone.js",
   "type": "module",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "./dist/meltdown-music.js",
   "scripts": {
     "build": "bun run build.ts",

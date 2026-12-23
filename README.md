@@ -87,3 +87,7 @@ bun run build          # writes dist/
 ```
 
 The design and rules are in [docs/superpowers/specs](docs/superpowers/specs/2026-12-22-meltdown-132-design.md). The lettering is Oxanium, under the SIL Open Font License.
+
+## Licence
+
+[MIT](LICENSE). Bundled libraries and the font keep their own licences: [game](THIRD-PARTY.md), [soundtrack](music/THIRD-PARTY.md).
